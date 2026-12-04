@@ -86,3 +86,43 @@ JOIN MonHoc mh ON tkb.MaMon = mh.MaMon
 LEFT JOIN GiaoVien gv ON tkb.MaGV = gv.MaGV
 WHERE tkb.Lop = N'10A1'
 ORDER BY tkb.Tiet, tkb.Thu;
+
+
+
+Kiểm tra giáo viên có bị trùng lịch ở lớp khác không
+SELECT Lop
+FROM ThoiKhoaBieu
+WHERE MaGV = 1        -- Mã giáo viên cần kiểm tra
+  AND Thu = 2         -- Thứ
+  AND Tiet = 1        -- Tiết
+  AND Lop <> N'10A1'; -- Khác lớp đang xếp
+
+
+
+  Thêm mới 1 tiết học
+  INSERT INTO ThoiKhoaBieu (Lop, Thu, Tiet, MaMon, MaGV, PhongHoc)
+VALUES (N'10A1', 2, 3, 4, 4, N'P.101');
+
+
+Cập nhật (sửa) 1 tiết học đã có
+UPDATE ThoiKhoaBieu
+SET MaMon = 1,
+    MaGV = 1,
+    PhongHoc = N'P.102'
+WHERE Lop = N'10A1' AND Thu = 2 AND Tiet = 3;
+
+
+Xóa 1 tiết học
+DELETE FROM ThoiKhoaBieu
+WHERE Lop = N'10A1' AND Thu = 2 AND Tiet = 3;
+
+
+Xem danh sách môn học / giáo viên để đổ vào ComboBox
+-- Đổ ComboBox Môn học
+SELECT MaMon, TenMon FROM MonHoc ORDER BY TenMon;
+
+-- Đổ ComboBox Giáo viên
+SELECT MaGV, TenGV FROM GiaoVien ORDER BY TenGV;
+
+-- Đổ ComboBox Lớp (lấy các lớp đã có trong bảng TKB)
+SELECT DISTINCT Lop FROM ThoiKhoaBieu ORDER BY Lop;
